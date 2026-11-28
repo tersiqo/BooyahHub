@@ -170,8 +170,8 @@ flutter build apk --release
 
 | Profile | Member | Role | Core Responsibility |
 | :---: | :--- | :--- | :--- |
-| <img src="https://github.com/tersiqo.png" width="44" style="border-radius:50%" /> | **Tersiqo Alfarezel** | Full-Stack Mobile Engineer | Core architecture, multi-role auth, transactional booking, and prize distribution workflows |
 | <img src="https://github.com/azariaamanda.png" width="44" style="border-radius:50%" /> | **Azaria Amanda** | Project Lead & Mobile Engineer | Project lifecycle management, tournament scheduling, and realtime leaderboard modules |
+| <img src="https://github.com/tersiqo.png" width="44" style="border-radius:50%" /> | **Tersiqo Alfarezel** | Full-Stack Mobile Engineer | Core architecture, multi-role auth, transactional booking, and prize distribution workflows |
 | <img src="https://github.com/clovr1.png" width="44" style="border-radius:50%" /> | **Keenan Aryasatya** | UI/UX & Frontend Specialist | Brand identity, showcase landing page, and responsive interfaces |
 | <img src="https://github.com/RafifFarrelsyahFawwazka.png" width="44" style="border-radius:50%" /> | **Rafif Farrelsyah** | Backend & Mobile Engineer | User profile subsystem, data persistence, and database integrations |
 

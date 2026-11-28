@@ -1,167 +1,182 @@
 <div align="center">
 
-<img src="LandingPage/favicon.svg" alt="BooyahHub Logo" width="88" height="88" />
+<img src="LandingPage/favicon.svg" alt="BooyahHub Logo" width="80" height="80" />
 
 # BooyahHub
 
-**Platform All-in-One Komunitas Gamer, Scrim Harian & Turnamen Esports Mobile**
+**Enterprise Mobile Scrim Scheduling, Tournament Management & Automated Prize Distribution Platform**
 
-[![Live Landing Page](https://img.shields.io/badge/Landing_Page-Live_on_Cloudflare-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://booyahhub.pages.dev)
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.11+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_&_Realtime-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Firebase](https://img.shields.io/badge/Firebase-FCM_Push-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Live Showcase](https://img.shields.io/badge/Web_Showcase-Live_on_Cloudflare-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://booyahhub.pages.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.11+-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%26_Realtime-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
+[![Firebase](https://img.shields.io/badge/Firebase-Cloud_Messaging-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Platform](https://img.shields.io/badge/Platform-Android-34A853?style=flat-square&logo=android&logoColor=white)](https://www.android.com/)
 
-<p align="center">
-  <a href="https://booyahhub.pages.dev"><strong>🌐 Kunjungi Website Live</strong></a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-fitur-utama">Fitur Utama</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-tech-stack">Tech Stack</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-struktur-proyek">Struktur Proyek</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-cara-menjalankan">Cara Menjalankan</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-tim-pengembang">Tim Pengembang</a>
-</p>
+[**Live Web Showcase**](https://booyahhub.pages.dev) &bull; [**System Architecture**](#-system-architecture) &bull; [**RBAC Matrix**](#-role-based-access-control-rbac) &bull; [**Getting Started**](#-getting-started) &bull; [**Engineering Team**](#-engineering-team)
 
 </div>
 
 ---
 
-## 📖 Tentang Proyek
+## 📌 Executive Summary
 
-**BooyahHub** adalah aplikasi mobile berbasis **Flutter** yang dirancang khusus untuk menghubungkan komunitas gamer mobile (terutama skena kompetitif Free Fire) dengan penyelenggara scrim dan turnamen.
+**BooyahHub** is a production-grade, multi-tenant mobile platform built with **Flutter** and **Supabase** that centralizes the competitive mobile esports ecosystem. It automates tournament workflows by connecting competitive players, tournament organizers (scrim hosts), and platform administrators into a unified, real-time reactive infrastructure.
 
-Aplikasi ini mendigitalisasi seluruh alur turnamen — mulai dari pencarian jadwal scrim, pemesanan slot & verifikasi pembayaran, pemantauan klasemen (*leaderboard*) secara *real-time*, hingga manajemen klaim & pencairan hadiah juara dalam satu ekosistem terintegrasi.
-
-> 🌐 **Landing Page Showcase:** [https://booyahhub.pages.dev](https://booyahhub.pages.dev) *(Di-deploy di Cloudflare Pages)*
+The platform eliminates manual operations across slot booking, payment slip verification, real-time match room pass distribution, and tournament prize claims.
 
 ---
 
-## ✨ Fitur Utama
+## 🏗️ System Architecture
 
-BooyahHub dibangun dengan arsitektur **Multi-Role Access Control** yang memisahkan hak akses dan alur kerja menjadi 3 peran utama:
+BooyahHub adopts a clean layered client architecture combined with a serverless reactive backend:
 
-### 🎮 1. User / Tim Esports
-- **Eksplorasi & Filter Scrim:** Cari jadwal scrim berdasarkan mode permainan (*Solo, Duo, Squad*), status slot, dan urutan (*Terpopuler, Terkini, Terlama*).
-- **Booking Slot & Upload Bukti Bayar:** Pendaftaran tim cepat disertai unggah bukti transfer langsung dari galeri perangkat.
-- **Leaderboard & Riwayat Pertandingan:** Pantau peringkat tim, perolehan poin, dan riwayat match secara transparan.
-- **Klaim Hadiah Juara:** Ajukan pencairan hadiah bagi tim pemenang lengkap dengan pelacakan status pembayaran dan bukti transfer dari admin.
-- **Notifikasi Real-Time:** Pembaruan status verifikasi, jadwal match, dan hadiah melalui *Firebase Cloud Messaging (FCM)* serta *in-app notification*.
+```mermaid
+flowchart TD
+    subgraph Client["Mobile Client Layer (Flutter / Dart)"]
+        UI["Presentation Tier\n(User / Admin / Owner Views)"]
+        Router["GoRouter (RBAC Navigation)"]
+        Services["Domain Service Layer\n(Auth, Scrim, Payment, Notif)"]
+        State["Reactive State & Cache (AppSession, AppRefresh)"]
+        UI --> Router --> Services --> State
+    end
 
-### 🛡️ 2. Admin / Penyelenggara Turnamen
-- **Manajemen Scrim & Poster:** Buat event scrim baru, atur jumlah slot, *prize pool*, jadwal, dan unggah poster turnamen.
-- **Verifikasi Peserta & Pembayaran:** Validasi bukti transfer pendaftar secara cepat dengan sistem persetujuan/penolakan.
-- **Kelola Klasemen & Pencairan Hadiah:** Input hasil pertandingan dan unggah bukti transfer pencairan hadiah ke tim pemenang.
-- **Manajemen Tagihan & Akun Premium:** Sistem pembayaran tagihan penyelenggara dan paket berlangganan premium.
+    subgraph Gateway["Backend & Network Layer"]
+        SDK["Supabase Dart SDK\n(PostgREST + Realtime WS)"]
+        Edge["Supabase Edge Functions\n(Deno / TypeScript)"]
+        FCM["Firebase Cloud Messaging (FCM)"]
+    end
 
-### 👑 3. Owner / Super Admin Platform
-- **Dashboard Keuangan Platform:** Pantau arus kas, rekap transaksi, tagihan admin, dan pendapatan platform (`keuangan_service`).
-- **Verifikasi Admin Baru:** Tinjau pengajuan pendaftaran penyelenggara resmi beserta verifikasi dokumen & logo.
-- **Manajemen Banner Promosi:** Kelola slider banner utama yang tampil di beranda aplikasi pengguna.
+    subgraph Persistence["Storage & Database Layer"]
+        PG[("PostgreSQL\n(RLS, Triggers, Views)")]
+        Storage[("Supabase Object Storage\n(Payment Proofs, Avatars, Posters)")]
+    end
 
----
-
-## 🛠️ Tech Stack
-
-| Kategori | Teknologi |
-| :--- | :--- |
-| **Mobile Framework** | Flutter & Dart (`^3.11.0`) |
-| **Navigasi & Routing** | `go_router` (`^14.2.1`) |
-| **Backend & Database** | Supabase (`supabase_flutter`), PostgreSQL, Realtime Publications |
-| **Serverless Functions** | Supabase Edge Functions (`send-push-notification`) |
-| **Push Notification** | Firebase Core & Firebase Cloud Messaging (`firebase_messaging`) |
-| **UI & Utilitas** | Material 3 Dark Gold Theme, `google_fonts`, `image_picker`, `intl`, `shared_preferences` |
-| **Landing Page & Hosting** | HTML5, CSS3, Vanilla JS — Deployed on **Cloudflare Pages** |
+    Services -->|REST / WebSocket| SDK
+    SDK -->|CRUD & Subscriptions| PG
+    SDK -->|Multipart Upload| Storage
+    PG -->|Database Trigger Webhook| Edge
+    Edge -->|Push Notification Protocol| FCM
+    FCM -.->|Push Delivery| Client
+```
 
 ---
 
-## 📂 Struktur Proyek
+## 🛡️ Role-Based Access Control (RBAC)
+
+The application enforces granular authorization partitioned across three discrete organizational tiers:
+
+| Domain Feature | User (Player / Team) | Admin (Host / Organizer) | Owner (Super Admin) |
+| :--- | :---: | :---: | :---: |
+| **Browse & Filter Scrim Tournaments** | Full Access | Full Access | Full Access |
+| **Slot Booking & Proof Submission** | Write | — | — |
+| **Access Verification QR Room Pass** | Verified Only | — | — |
+| **Tournament Event Management** | — | Full (CRUD) | Auditing |
+| **Payment Slip Validation & Approval** | — | Actionable | Auditing |
+| **Match Scoring & Leaderboard Updates** | Read Only | Write | Auditing |
+| **Prize Claim Processing & Transfer Proof** | Claim Request | Execution | Auditing |
+| **Platform Financials & Revenue Metrics** | — | Subscription | Full Management |
+| **Organizer Account & KYC Verification** | — | Self Request | Approval & Review |
+| **Promotional Banner Management** | — | — | Full (CRUD) |
+
+---
+
+## ⚙️ Core Technical Highlights
+
+- **Declarative Navigation:** Enforces route guard authentication and role verification through `go_router`.
+- **Database Row-Level Security (RLS):** Secures all transactional records at the PostgreSQL engine level to prevent unauthorized cross-tenant read/write operations.
+- **Serverless Event-Driven Push Pipeline:** Decouples notification dispatch via Supabase Database Webhooks invoking Deno Edge Functions and dispatching downstream payload via Firebase Cloud Messaging.
+- **Optimistic UI & Cache Revalidation:** Integrates structured event buses (`AppRefresh`) to synchronize local cache states upon background network completion.
+- **Storage Partitioning:** Isolated cloud buckets for user avatars, high-resolution tournament banners, and sensitive payment receipts with short-lived signed URLs.
+
+---
+
+## 📂 Repository Structure
 
 ```text
 BooyahHub/
-├── booyahhub/                        # Aplikasi Mobile Flutter
+├── booyahhub/                        # Core Flutter Mobile Application
 │   ├── lib/
-│   │   ├── config/                   # Tema Dark-Gold, warna, konstanta, sesi & Supabase client
-│   │   ├── data/models/services/     # Service layer (Auth, User, Admin, Owner, Keuangan, FCM, Notif)
-│   │   ├── presentation/             # UI Layer berdasarkan role
-│   │   │   ├── auth/                 # Splash screen, login, registrasi multi-role
-│   │   │   ├── user/                 # Beranda, detail scrim, leaderboard, profil, klaim hadiah
-│   │   │   ├── admin/                # Dashboard admin, kelola scrim, tagihan & pembayaran premium
-│   │   │   └── owner/                # Dashboard owner, verifikasi admin & monitoring keuangan
-│   │   ├── router/                   # Konfigurasi routing aplikasi (go_router)
-│   │   └── main.dart                 # Entry point aplikasi
-│   └── pubspec.yaml                  # Daftar dependensi Flutter
-├── LandingPage/                      # Website Landing Page Statis (Cloudflare Pages)
-│   ├── index.html                    # Halaman utama + mockup UI Flutter & modal interaktif
-│   ├── style.css                     # Styling tema Dark-Gold Esports & responsif
-│   ├── animations.js                 # Scroll reveal, partikel canvas, card tilt & modal logic
-│   └── favicon.svg / favicon.png     # Ikon resmi Gamepad Emas BooyahHub
+│   │   ├── config/                   # Design system tokens, color palettes, and session manager
+│   │   ├── data/models/services/     # Service implementations (Auth, Scrim, Payment, Notif, etc.)
+│   │   ├── presentation/             # UI views partitioned strictly by user role
+│   │   │   ├── auth/                 # Multi-role authentication & onboarding
+│   │   │   ├── user/                 # Player portal (scrim feed, leaderboard, prize claim)
+│   │   │   ├── admin/                # Organizer operations (events, verification, billing)
+│   │   │   └── owner/                # Super admin dashboard (financials & organizer approvals)
+│   │   ├── router/                   # Centralized routing and navigation guards
+│   │   └── main.dart                 # Application entrypoint
+│   └── pubspec.yaml                  # Project dependencies & asset declarations
+├── LandingPage/                      # Static Promotional Landing Page (Cloudflare Pages)
+│   ├── index.html                    # Responsive landing page with interactive app mockup
+│   ├── style.css                     # Dark-gold esports design system
+│   ├── animations.js                 # Micro-interactions, tilt physics, and build status modal
+│   └── favicon.svg                   # Brand vector icon
 ├── supabase/
-│   └── functions/
-│       └── send-push-notification/   # Edge Function untuk pengiriman FCM Push Notification
-├── supabase_functions.sql            # Stored procedures & trigger database PostgreSQL
-└── supabase_realtime_publication.sql # Konfigurasi publikasi Supabase Realtime
+│   └── functions/                    # Serverless Edge Functions
+│       └── send-push-notification/   # Automated notification delivery handler
+├── supabase_functions.sql            # Stored procedures, triggers, and functions
+└── supabase_realtime_publication.sql # Realtime replication publication configurations
 ```
 
 ---
 
-## 🚀 Cara Menjalankan
+## 🚀 Getting Started
 
-### 1. Menjalankan Landing Page (Lokal)
-Landing page bersifat 100% statis (tanpa *build step*):
-```bash
-git clone https://github.com/tersiqo/BooyahHub.git
-cd BooyahHub/LandingPage
-```
-Buka langsung file `index.html` di browser, atau jalankan *local server* sederhana:
-```bash
-python3 -m http.server 8000
-# Akses di http://localhost:8000
-```
+### Prerequisites
 
-### 2. Menjalankan Aplikasi Mobile (Flutter)
-Pastikan **Flutter SDK** (`>= 3.11.0`) dan **Android SDK** sudah terpasang di perangkat Anda.
+- **Flutter SDK:** Version `3.11.0` or higher
+- **Android SDK:** API Level 33+ (Android 13+)
+- **PostgreSQL / Supabase:** Self-hosted instance or Supabase Cloud project
+
+### Environment Configuration
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/tersiqo/BooyahHub.git
+   cd BooyahHub
+   ```
+
+2. Initialize database schema:
+   Execute [`supabase_functions.sql`](supabase_functions.sql) and [`supabase_realtime_publication.sql`](supabase_realtime_publication.sql) within your PostgreSQL console or Supabase SQL editor.
+
+3. Update client credentials in [`booyahhub/lib/main.dart`](booyahhub/lib/main.dart):
+   ```dart
+   await Supabase.initialize(
+     url: 'YOUR_SUPABASE_PROJECT_URL',
+     anonKey: 'YOUR_SUPABASE_ANON_KEY',
+   );
+   ```
+
+4. *(Optional — Push Notifications)* Place your `google-services.json` inside `booyahhub/android/app/`.
+
+### Run Development Build
 
 ```bash
-cd BooyahHub/booyahhub
+cd booyahhub
 flutter pub get
+flutter run
 ```
 
-#### Konfigurasi Backend & Database
-1. Siapkan instance **Supabase** (Cloud atau Self-Hosted PostgreSQL/Supabase).
-2. Jalankan file SQL berikut di SQL Editor database Anda:
-   - `supabase_functions.sql`
-   - `supabase_realtime_publication.sql`
-3. Perbarui kredensial URL & `anonKey` pada [`booyahhub/lib/main.dart`](booyahhub/lib/main.dart).
-4. *(Opsional — untuk Push Notification)* Letakkan file `google-services.json` dari Firebase Console ke direktori `booyahhub/android/app/`.
+### Production Release Build
 
-#### Jalankan / Build APK
 ```bash
-# Jalankan di emulator atau perangkat terhubung
-flutter run
-
-# Build APK rilis Android
 flutter build apk --release
 ```
 
 ---
 
-## 👥 Tim Pengembang
+## 👥 Engineering Team
 
-Proyek ini dikembangkan secara kolaboratif dalam mata kuliah **Project-Based Learning (PBL)**:
-
-| Avatar | Nama | Peran | GitHub |
+| Profile | Member | Role | Core Responsibility |
 | :---: | :--- | :--- | :--- |
-| <img src="https://github.com/tersiqo.png" width="44" style="border-radius:50%" /> | **Tersiqo Alfarezel** | Full-Stack Mobile Engineer | [@tersiqo](https://github.com/tersiqo) |
-| <img src="https://github.com/azariaamanda.png" width="44" style="border-radius:50%" /> | **Azaria Amanda** | Project Lead & Mobile Engineer | [@azariaamanda](https://github.com/azariaamanda) |
-| <img src="https://github.com/clovr1.png" width="44" style="border-radius:50%" /> | **Keenan Aryasatya** | UI/UX & Frontend Specialist | [@clovr1](https://github.com/clovr1) |
-| <img src="https://github.com/RafifFarrelsyahFawwazka.png" width="44" style="border-radius:50%" /> | **Rafif Farrelsyah** | Backend & Mobile Engineer | [@RafifFarrelsyahFawwazka](https://github.com/RafifFarrelsyahFawwazka) |
+| <img src="https://github.com/tersiqo.png" width="44" style="border-radius:50%" /> | **Tersiqo Alfarezel** | Full-Stack Mobile Engineer | Core architecture, multi-role auth, transactional booking, and prize distribution workflows |
+| <img src="https://github.com/azariaamanda.png" width="44" style="border-radius:50%" /> | **Azaria Amanda** | Project Lead & Mobile Engineer | Project lifecycle management, tournament scheduling, and realtime leaderboard modules |
+| <img src="https://github.com/clovr1.png" width="44" style="border-radius:50%" /> | **Keenan Aryasatya** | UI/UX & Frontend Specialist | Brand identity, showcase landing page, and responsive interfaces |
+| <img src="https://github.com/RafifFarrelsyahFawwazka.png" width="44" style="border-radius:50%" /> | **Rafif Farrelsyah** | Backend & Mobile Engineer | User profile subsystem, data persistence, and database integrations |
 
 ---
 
 <div align="center">
-  <sub>Dibuat dengan ❤️ untuk komunitas gamer &amp; esports Indonesia &bull; <strong>BooyahHub</strong></sub>
+  <sub>Developed with standard software engineering practices for competitive esports &bull; <strong>BooyahHub</strong></sub>
 </div>

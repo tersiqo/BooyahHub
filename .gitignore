@@ -1,0 +1,53 @@
+# IDE & Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# JVM / Crash Logs
+hs_err_pid*
+replay_pid*
+
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# Flutter / Dart Build Artifacts (Root & Nested)
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/pubspec.lock
+
+# Android Build Artifacts
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/captures/
+**/android/.gradle/
+**/android/gradle/
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# Keystore & Signing files
+*.keystore
+*.jks
+
+# Firebase Configuration Secrets
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart

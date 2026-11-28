@@ -41,7 +41,7 @@
         Booking slot scrim, pantau klasemen real-time, hingga kelola pencairan hadiah juara dalam satu aplikasi terintegrasi.
       </p>
       <div class="hero-buttons">
-        <a href="https://github.com/tersiqo/BooyahHub/releases" target="_blank" class="btn-primary">
+        <a href="#download" class="btn-primary btn-download-trigger">
           <i class="fab fa-android"></i> Unduh APK (Android)
         </a>
         <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-outline">
@@ -449,7 +449,7 @@
         <h2>Siap Mengembangkan <span class="accent">Ekosistem Esports?</span></h2>
         <p>Unduh build aplikasi Android kami atau jelajahi arsitektur kodingan lengkapnya di repositori GitHub.</p>
         <div class="hero-buttons" style="justify-content: center; margin-top: 24px;">
-          <a href="https://github.com/tersiqo/BooyahHub/releases" target="_blank" class="btn-primary large">
+          <a href="#download" class="btn-primary large btn-download-trigger">
             <i class="fab fa-android"></i> Unduh APK (Android)
           </a>
           <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-outline large">
@@ -493,6 +493,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- MODAL POPUP DOWNLOAD APK COMING SOON -->
+  <div class="modal-overlay" id="downloadModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Tutup popup">&times;</button>
+      <div class="modal-icon">
+        <i class="fas fa-rocket"></i>
+      </div>
+      <span class="modal-badge">STATUS BUILD</span>
+      <h3 class="modal-title">BooyahHub Mobile v1.0.0</h3>
+      <p class="modal-desc">
+        🚀 <strong>BooyahHub Mobile v1.0.0</strong> sedang dalam tahap finalisasi rilis publik. Pantau terus update kami!
+      </p>
+      <p class="modal-subtext">
+        Arsitektur modul, UI preview, dan source code lengkap sudah dapat Anda jelajahi langsung di repositori GitHub kami.
+      </p>
+      <div class="modal-actions">
+        <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-primary">
+          <i class="fab fa-github"></i> Kunjungi Repositori
+        </a>
+        <button type="button" class="btn-outline" id="modalOkBtn">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script src="animations.js"></script>
 </body>

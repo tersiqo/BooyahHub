@@ -218,3 +218,43 @@ const stepObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.8 });
 document.querySelectorAll('.hiw-step').forEach(s => stepObserver.observe(s));
+
+// ========== DOWNLOAD APK MODAL POPUP ==========
+const downloadModal = document.getElementById('downloadModal');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+const modalOkBtn    = document.getElementById('modalOkBtn');
+const downloadTriggers = document.querySelectorAll('.btn-download-trigger');
+
+function openDownloadModal(e) {
+  if (e) e.preventDefault();
+  if (downloadModal) {
+    downloadModal.classList.add('active');
+    downloadModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; // prevent bg scrolling
+  }
+}
+
+function closeDownloadModal() {
+  if (downloadModal) {
+    downloadModal.classList.remove('active');
+    downloadModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+}
+
+downloadTriggers.forEach(btn => btn.addEventListener('click', openDownloadModal));
+if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeDownloadModal);
+if (modalOkBtn) modalOkBtn.addEventListener('click', closeDownloadModal);
+
+if (downloadModal) {
+  downloadModal.addEventListener('click', (e) => {
+    if (e.target === downloadModal) closeDownloadModal();
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && downloadModal && downloadModal.classList.contains('active')) {
+    closeDownloadModal();
+  }
+});
+

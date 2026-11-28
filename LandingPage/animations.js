@@ -189,7 +189,7 @@ if (heroTitle) {
 }
 
 // ========== CARD TILT EFFECT ==========
-document.querySelectorAll('.program-card, .team-card').forEach(card => {
+document.querySelectorAll('.program-card, .team-card, .tech-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 12;

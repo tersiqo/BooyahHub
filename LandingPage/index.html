@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BooyahHub - Your Ultimate Gaming Community</title>
+  <title>BooyahHub - Platform Komunitas & Kompetisi Esports Mobile</title>
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -18,12 +18,15 @@
         <span class="logo-text">Booyah<span class="accent">Hub</span></span>
       </div>
       <ul class="nav-links">
-        <li><a href="#programs">Programs</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how-it-works">How It Works</a></li>
-        <li><a href="#team">Team</a></li>
+        <li><a href="#programs">Modul</a></li>
+        <li><a href="#features">Keunggulan</a></li>
+        <li><a href="#tech-stack">Tech Stack</a></li>
+        <li><a href="#how-it-works">Cara Kerja</a></li>
+        <li><a href="#team">Tim</a></li>
       </ul>
-      <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank" class="btn-nav">GitHub</a>
+      <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-nav">
+        <i class="fab fa-github"></i> GitHub
+      </a>
     </div>
   </nav>
 
@@ -31,51 +34,142 @@
   <section class="hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <p class="hero-tag">&#9651; MOBILE APP</p>
-      <h1 class="hero-title">LEVEL UP YOUR<br /><span class="accent">GAMING</span><br />EXPERIENCE</h1>
+      <p class="hero-tag">&#9651; APLIKASI MOBILE ESPORTS</p>
+      <h1 class="hero-title">ATUR SCRIM &amp;<br /><span class="accent">RAIH BOOYAH</span><br />BERSAMA TIM</h1>
       <p class="hero-desc">
-        BooyahHub is your all-in-one mobile companion for the gaming community.
-        Connect, compete, and grow with fellow gamers around the world.
+        BooyahHub adalah platform all-in-one untuk komunitas gamer dan penyelenggara turnamen mobile.
+        Booking slot scrim, pantau klasemen real-time, hingga kelola pencairan hadiah juara dalam satu aplikasi terintegrasi.
       </p>
       <div class="hero-buttons">
-        <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank" class="btn-primary">
-          <i class="fab fa-github"></i> Lihat di GitHub
+        <a href="https://github.com/tersiqo/BooyahHub/releases" target="_blank" class="btn-primary">
+          <i class="fab fa-android"></i> Unduh APK (Android)
         </a>
-        <a href="#features" class="btn-outline">Pelajari Lebih Lanjut</a>
+        <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-outline">
+          <i class="fab fa-github"></i> Repositori GitHub
+        </a>
       </div>
     </div>
+
+    <!-- PHONE MOCKUP DENGAN REALISTIC UI APP -->
     <div class="hero-image">
       <div class="phone-mockup">
         <div class="phone-screen">
           <div class="screen-content">
-            <div class="screen-header">
-              <span class="screen-dot"></span>
-              <span class="screen-dot"></span>
-              <span class="screen-dot"></span>
+            
+            <!-- Status Bar HP -->
+            <div class="phone-status-bar">
+              <span>20:00</span>
+              <div class="phone-status-icons">
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-battery-full"></i>
+              </div>
             </div>
-            <div class="screen-icon"><i class="fas fa-gamepad"></i></div>
-            <p class="screen-label">BooyahHub</p>
-            <div class="screen-bar"></div>
-            <div class="screen-bar short"></div>
-            <div class="screen-grid">
-              <div class="screen-card"></div>
-              <div class="screen-card"></div>
-              <div class="screen-card"></div>
-              <div class="screen-card"></div>
+
+            <!-- TeamProfileHeader (Flutter Widget) -->
+            <div class="flutter-profile-header">
+              <div class="flutter-team-info">
+                <img src="https://github.com/tersiqo.png" alt="Team Avatar" class="flutter-avatar" />
+                <div>
+                  <p class="flutter-greeting">Halo,</p>
+                  <h5 class="flutter-team-name">tersiqo TEAM</h5>
+                </div>
+              </div>
+              <div class="flutter-notif-btn">
+                <i class="far fa-bell"></i>
+                <span class="flutter-notif-badge">2</span>
+              </div>
             </div>
+
+            <!-- HomeBannerSlider (Flutter Widget) -->
+            <div class="flutter-banner">
+              <div class="flutter-banner-badge">
+                <i class="fas fa-gamepad"></i> BooyahHub
+              </div>
+              <div class="flutter-banner-title">Turnamen Scrim<br />Free Fire Season 1</div>
+              <div class="flutter-banner-sub">Total Hadiah Rp 1.500.000</div>
+            </div>
+
+            <!-- Mode Filter Chips (Flutter Widget) -->
+            <div class="flutter-filter-row">
+              <span class="flutter-chip active">Semua</span>
+              <span class="flutter-chip">Clash Squad</span>
+              <span class="flutter-chip">Battle Royale</span>
+            </div>
+
+            <!-- Section Title -->
+            <div class="flutter-section-title">
+              <span>Scrim Tersedia</span>
+              <a href="#programs">Lihat Semua</a>
+            </div>
+
+            <!-- Grid ScrimItemCard (Flutter Widget 2x2) -->
+            <div class="flutter-scrim-grid">
+              <!-- Card 1 -->
+              <div class="flutter-scrim-card" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&auto=format&fit=crop&q=80');">
+                <div class="flutter-scrim-content">
+                  <span class="flutter-card-tag">Terpopuler</span>
+                  <div class="flutter-card-title">Fast Scrim Bermuda</div>
+                  <div class="flutter-card-meta">
+                    <span><i class="fas fa-trophy"></i> Rp 500K</span>
+                    <span><i class="fas fa-users"></i> 16/20</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="flutter-scrim-card" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&auto=format&fit=crop&q=80');">
+                <div class="flutter-scrim-content">
+                  <div class="flutter-card-title">Night Scrim CS</div>
+                  <div class="flutter-card-meta">
+                    <span><i class="fas fa-trophy"></i> Rp 750K</span>
+                    <span><i class="fas fa-users"></i> 12/20</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="flutter-scrim-card" style="background-image: url('https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400&auto=format&fit=crop&q=80');">
+                <div class="flutter-scrim-content">
+                  <span class="flutter-card-tag">Turnamen</span>
+                  <div class="flutter-card-title">PBL League S1</div>
+                  <div class="flutter-card-meta">
+                    <span><i class="fas fa-trophy"></i> Rp 1.5JT</span>
+                    <span><i class="fas fa-users"></i> 18/20</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 4 -->
+              <div class="flutter-scrim-card" style="background-image: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=80');">
+                <div class="flutter-scrim-content">
+                  <div class="flutter-card-title">Daily Purgatory</div>
+                  <div class="flutter-card-meta">
+                    <span><i class="fas fa-trophy"></i> Rp 300K</span>
+                    <span><i class="fas fa-users"></i> 8/20</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UserMainNavigator Bottom Nav (Flutter Widget) -->
+            <div class="flutter-bottom-nav">
+              <div class="flutter-nav-tab active"><i class="fas fa-home"></i><span>Beranda</span></div>
+              <div class="flutter-nav-tab"><i class="fas fa-clipboard-list"></i><span>Pesanan</span></div>
+              <div class="flutter-nav-tab"><i class="fas fa-history"></i><span>Riwayat</span></div>
+              <div class="flutter-nav-tab"><i class="fas fa-user"></i><span>Profil</span></div>
+            </div>
+
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMS -->
+  <!-- PROGRAMS / MODUL APLIKASI -->
   <section class="programs" id="programs">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-tag"><span class="accent-line"></span> APP MODULES</p>
-        <h2 class="section-title">Our App <span class="accent">Modules</span></h2>
-        <p class="section-desc">Explore the core features built into BooyahHub to enhance your gaming lifestyle.</p>
+        <p class="section-tag"><span class="accent-line"></span> MODUL UTAMA</p>
+        <h2 class="section-title">Modul Aplikasi <span class="accent">BooyahHub</span></h2>
+        <p class="section-desc">Eksplorasi modul inti yang dirancang khusus untuk mempermudah pemain, admin scrim, dan tim turnamen.</p>
       </div>
       <div class="programs-grid">
         <div class="program-card reveal stagger-1">
@@ -83,29 +177,29 @@
             <i class="fas fa-trophy"></i>
           </div>
           <div class="program-body">
-            <h3>Tournament</h3>
-            <p>Join and organize gaming tournaments with ease. Track brackets, scores, and results in real-time.</p>
-            <a href="#" class="btn-card">Explore <i class="fas fa-arrow-right"></i></a>
+            <h3>Booking Scrim &amp; Turnamen</h3>
+            <p>Jelajahi jadwal tanding harian, reservasi slot tim kamu, dan upload bukti pendaftaran dengan verifikasi cepat oleh admin.</p>
+            <a href="#features" class="btn-card">Pelajari <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
         <div class="program-card featured reveal stagger-2">
           <div class="program-img community-img">
-            <i class="fas fa-users"></i>
+            <i class="fas fa-chart-line"></i>
           </div>
           <div class="program-body">
-            <h3>Community</h3>
-            <p>Connect with gamers worldwide. Share clips, strategies, and build your gaming network.</p>
-            <a href="#" class="btn-card">Explore <i class="fas fa-arrow-right"></i></a>
+            <h3>Leaderboard &amp; Riwayat Match</h3>
+            <p>Sistem kalkulasi poin pertandingan otomatis. Pantau klasemen, kill points, placement rank, dan statistik tim secara transparan.</p>
+            <a href="#features" class="btn-card">Pelajari <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
         <div class="program-card reveal stagger-3">
           <div class="program-img stats-img">
-            <i class="fas fa-chart-line"></i>
+            <i class="fas fa-wallet"></i>
           </div>
           <div class="program-body">
-            <h3>Stats Tracker</h3>
-            <p>Analyze your in-game performance. View detailed statistics and improve your gameplay.</p>
-            <a href="#" class="btn-card">Explore <i class="fas fa-arrow-right"></i></a>
+            <h3>Dompet Digital &amp; Hadiah</h3>
+            <p>Kelola saldo in-app untuk pendaftaran, sistem verifikasi pembayaran tiket tanding, serta proses pencairan (withdraw) hadiah juara.</p>
+            <a href="#features" class="btn-card">Pelajari <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -117,44 +211,87 @@
     <div class="container">
       <div class="features-inner">
         <div class="features-left reveal reveal-left">
-          <p class="section-tag"><span class="accent-line"></span> KEUNGGULAN KAMI</p>
-          <h2 class="section-title">Our <span class="accent">Features</span></h2>
+          <p class="section-tag"><span class="accent-line"></span> KEUNGGULAN SISTEM</p>
+          <h2 class="section-title">Fitur Unggulan <span class="accent">Kami</span></h2>
           <p class="section-desc">
-            BooyahHub hadir dengan fitur-fitur canggih yang dirancang khusus untuk komunitas gaming mobile.
+            BooyahHub menghadirkan infrastruktur kompetisi mobile yang rapi, transparan, dan terintegrasi dari tahap registrasi hingga pembagian hadiah.
           </p>
-          <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank" class="btn-primary">
-            <i class="fab fa-github"></i> View Source
+          <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-primary">
+            <i class="fab fa-github"></i> Lihat Source Code
           </a>
         </div>
         <div class="features-right">
           <div class="feature-item reveal reveal-right stagger-1">
-            <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+            <div class="feature-icon"><i class="fas fa-users-cog"></i></div>
             <div class="feature-text">
-              <h4>Personalized Profile</h4>
-              <p>Customizable gamer profile with achievements, badges, and play history tracking.</p>
+              <h4>Multi-Role Access (Player, Admin, Owner)</h4>
+              <p>Hak akses spesifik untuk Player (booking &amp; tanding), Admin (kelola match &amp; verifikasi skor), dan Owner (analisis fee platform).</p>
             </div>
           </div>
           <div class="feature-item reveal reveal-right stagger-2">
-            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="feature-icon"><i class="fas fa-crown"></i></div>
             <div class="feature-text">
-              <h4>Smart Matchmaking</h4>
-              <p>Find teammates and opponents with similar skill levels for a balanced gaming experience.</p>
+              <h4>Sistem Paket Keanggotaan Premium</h4>
+              <p>Fitur membership khusus penyelenggara turnamen untuk membuka fitur analitik lanjutan dan prioritas jadwal scrim.</p>
             </div>
           </div>
           <div class="feature-item reveal reveal-right stagger-3">
-            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <div class="feature-icon"><i class="fas fa-bell"></i></div>
             <div class="feature-text">
-              <h4>Live Notifications</h4>
-              <p>Real-time alerts for tournaments, friend requests, and community activity updates.</p>
+              <h4>Notifikasi Realtime Interaktif</h4>
+              <p>Pemberitahuan instan saat pendaftaran disetujui, bukti transfer terverifikasi, atau saat sesi tanding akan segera dimulai.</p>
             </div>
           </div>
           <div class="feature-item reveal reveal-right stagger-4">
-            <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
             <div class="feature-text">
-              <h4>Cross-Platform Sync</h4>
-              <p>Seamless synchronization across multiple devices for uninterrupted gaming sessions.</p>
+              <h4>Arsitektur Aman dengan Supabase RLS</h4>
+              <p>Proteksi data akun, transaksi keuangan, dan privasi peserta menggunakan Row Level Security (RLS) PostgreSQL.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="tech-stack" id="tech-stack">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-tag"><span class="accent-line"></span> TEKNOLOGI</p>
+        <h2 class="section-title">Tech Stack <span class="accent">Modern</span></h2>
+        <p class="section-desc">Dibangun menggunakan kombinasi framework dan teknologi handal untuk performa aplikasi maksimal.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card reveal stagger-1">
+          <div class="tech-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Flutter</h4>
+          <p>UI toolkit cross-platform untuk membangun antarmuka mobile yang cepat dan responsif.</p>
+        </div>
+        <div class="tech-card reveal stagger-2">
+          <div class="tech-icon"><i class="fas fa-code"></i></div>
+          <h4>Dart</h4>
+          <p>Bahasa pemrograman modern bertipe kuat untuk logika aplikasi yang aman dan efisien.</p>
+        </div>
+        <div class="tech-card reveal stagger-3">
+          <div class="tech-icon"><i class="fas fa-bolt"></i></div>
+          <h4>Supabase BaaS</h4>
+          <p>Backend-as-a-Service open-source untuk autentikasi pengguna, database, dan media storage.</p>
+        </div>
+        <div class="tech-card reveal stagger-1">
+          <div class="tech-icon"><i class="fas fa-database"></i></div>
+          <h4>PostgreSQL</h4>
+          <p>Relational database tangguh dilengkapi stored functions, triggers, dan view kustom.</p>
+        </div>
+        <div class="tech-card reveal stagger-2">
+          <div class="tech-icon"><i class="fas fa-route"></i></div>
+          <h4>GoRouter</h4>
+          <p>Declarative routing cerdas untuk menangani navigasi multi-role dan state navigasi aplikasi.</p>
+        </div>
+        <div class="tech-card reveal stagger-3">
+          <div class="tech-icon"><i class="fas fa-sync-alt"></i></div>
+          <h4>Realtime WebSockets</h4>
+          <p>Sinkronisasi instan untuk pembaruan skor leaderboard dan status notifikasi turnamen.</p>
         </div>
       </div>
     </div>
@@ -164,82 +301,141 @@
   <section class="how-it-works" id="how-it-works">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-tag"><span class="accent-line"></span> CARA KERJA</p>
-        <h2 class="section-title">How It <span class="accent">Works</span></h2>
-        <p class="section-desc">Getting started with BooyahHub is simple. Follow these steps to join the community.</p>
+        <p class="section-tag"><span class="accent-line"></span> ALUR PENGGUNAAN</p>
+        <h2 class="section-title">Cara Kerja <span class="accent">Aplikasi</span></h2>
+        <p class="section-desc">Mulai berkompetisi di ekosistem BooyahHub dalam 4 langkah praktis.</p>
       </div>
       <div class="hiw-wrapper">
         <div class="hiw-steps">
           <div class="hiw-step reveal stagger-1">
             <div class="step-num">01</div>
             <div class="step-content">
-              <h4>Download &amp; Install</h4>
-              <p>Clone the repository from GitHub and set up the project on your device following the documentation.</p>
+              <h4>Buat Profil &amp; Tim</h4>
+              <p>Daftarkan akun kamu, lengkapi identitas gamer, dan bentuk skuad tim untuk siap tanding.</p>
             </div>
           </div>
           <div class="hiw-step reveal stagger-2">
             <div class="step-num">02</div>
             <div class="step-content">
-              <h4>Create Your Profile</h4>
-              <p>Register your account and personalize your gamer profile with your stats and preferred games.</p>
+              <h4>Pilih Sesi Scrim &amp; Booking Slot</h4>
+              <p>Pilih jadwal scrim atau turnamen yang diinginkan, lakukan reservasi slot, dan selesaikan pembayaran tiket.</p>
             </div>
           </div>
           <div class="hiw-step reveal stagger-3">
             <div class="step-num">03</div>
             <div class="step-content">
-              <h4>Join Community</h4>
-              <p>Explore communities, join tournaments, and start connecting with gamers around the world.</p>
+              <h4>Bertanding &amp; Verifikasi Hasil</h4>
+              <p>Masuk ke room pertandingan sesuai jadwal, kumpulkan poin eliminasi, dan admin akan memverifikasi hasil match.</p>
             </div>
           </div>
           <div class="hiw-step reveal stagger-4">
             <div class="step-num">04</div>
             <div class="step-content">
-              <h4>Compete &amp; Grow</h4>
-              <p>Participate in events, track your progress, and level up your gaming reputation continuously.</p>
+              <h4>Peringkat Naik &amp; Klaim Hadiah</h4>
+              <p>Pantau posisi tim di leaderboard dan ajukan klaim pencairan hadiah juara langsung ke dompet saldo kamu.</p>
             </div>
           </div>
         </div>
+
+        <!-- TOURNAMENT PASS CARD VISUAL -->
         <div class="hiw-image reveal reveal-right">
-          <div class="hiw-img-box">
-            <i class="fas fa-mobile-alt hiw-icon"></i>
-            <div class="hiw-pulse"></div>
+          <div class="tournament-pass-card">
+            <div class="pass-header">
+              <div class="pass-badge"><i class="fas fa-shield-alt"></i> VERIFIED MATCH PASS</div>
+              <div class="pass-id">#BYH-2026</div>
+            </div>
+            <div class="pass-body">
+              <div class="pass-game">
+                <i class="fas fa-fire pass-flame"></i>
+                <div>
+                  <h4>Bermuda Fast Scrim Tier 1</h4>
+                  <p>Mode: 4v4 Squad &bull; Map: Bermuda</p>
+                </div>
+              </div>
+              <div class="pass-grid">
+                <div class="pass-item">
+                  <span>JADWAL</span>
+                  <strong>20:30 WIB</strong>
+                </div>
+                <div class="pass-item">
+                  <span>TOTAL SLOT</span>
+                  <strong>20 Tim (Penuh)</strong>
+                </div>
+                <div class="pass-item">
+                  <span>PRIZE POOL</span>
+                  <strong class="accent-text">Rp 500.000</strong>
+                </div>
+                <div class="pass-item">
+                  <span>STATUS</span>
+                  <strong class="ready-text"><i class="fas fa-check-circle"></i> Terverifikasi</strong>
+                </div>
+              </div>
+            </div>
+            <div class="pass-footer">
+              <div class="pass-code">
+                <i class="fas fa-qrcode"></i>
+                <span>Scan QR Masuk Room</span>
+              </div>
+              <div class="pass-tag">BooyahHub Official</div>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- TEAM -->
+  <!-- TEAM DENGAN FOTO ASLI GITHUB AVATAR -->
   <section class="team" id="team">
     <div class="container">
       <div class="section-header reveal">
-        <p class="section-tag"><span class="accent-line"></span> TIM</p>
-        <h2 class="section-title">Join Our <span class="accent">Team</span></h2>
-        <p class="section-desc">BooyahHub is built by passionate developers and gamers. Contribute to our open-source project.</p>
+        <p class="section-tag"><span class="accent-line"></span> TIM PENGEMBANG</p>
+        <h2 class="section-title">Tim Pengembang <span class="accent">BooyahHub</span></h2>
+        <p class="section-desc">Aplikasi ini dibangun melalui kolaborasi solid dalam proyek pembelajaran berbasis proyek (PBL).</p>
       </div>
       <div class="team-grid">
         <div class="team-card reveal stagger-1">
-          <div class="team-avatar"><i class="fas fa-user"></i></div>
-          <h4>Azaria Amanda</h4>
-          <p>Lead Developer</p>
+          <div class="team-avatar">
+            <img src="https://github.com/tersiqo.png" alt="tersiqo" loading="lazy" />
+          </div>
+          <h4>tersiqo</h4>
+          <p class="team-role">Full-Stack Mobile Engineer</p>
+          <p class="team-desc">Mengembangkan fitur inti, autentikasi, sistem pemesanan &amp; alur klaim hadiah.</p>
           <div class="team-socials">
-            <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/tersiqo" target="_blank"><i class="fab fa-github"></i></a>
           </div>
         </div>
         <div class="team-card reveal stagger-2">
-          <div class="team-avatar"><i class="fas fa-user"></i></div>
-          <h4>Mobile Developer</h4>
-          <p>UI/UX Designer</p>
+          <div class="team-avatar">
+            <img src="https://github.com/azariaamanda.png" alt="Azaria Amanda" loading="lazy" />
+          </div>
+          <h4>Azaria Amanda</h4>
+          <p class="team-role">Project Lead &amp; Mobile Engineer</p>
+          <p class="team-desc">Memimpin inisiasi proyek, manajemen jadwal scrim, dan modul leaderboard turnamen.</p>
           <div class="team-socials">
-            <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/azariaamanda" target="_blank"><i class="fab fa-github"></i></a>
           </div>
         </div>
         <div class="team-card reveal stagger-3">
-          <div class="team-avatar"><i class="fas fa-user"></i></div>
-          <h4>Backend Engineer</h4>
-          <p>API &amp; Database</p>
+          <div class="team-avatar">
+            <img src="https://github.com/clovr1.png" alt="Keenan Aryasatya" loading="lazy" />
+          </div>
+          <h4>Keenan Aryasatya</h4>
+          <p class="team-role">UI/UX &amp; Frontend Specialist</p>
+          <p class="team-desc">Merancang desain landing page, animasi navigator, serta antarmuka admin &amp; owner.</p>
           <div class="team-socials">
-            <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/clovr1" target="_blank"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="team-card reveal stagger-4">
+          <div class="team-avatar">
+            <img src="https://github.com/RafifFarrelsyahFawwazka.png" alt="Rafif Farrelsyah" loading="lazy" />
+          </div>
+          <h4>Rafif Farrelsyah</h4>
+          <p class="team-role">Backend &amp; Mobile Engineer</p>
+          <p class="team-desc">Mengembangkan sistem profil pengguna, persistensi notifikasi, dan integrasi database.</p>
+          <div class="team-socials">
+            <a href="https://github.com/RafifFarrelsyahFawwazka" target="_blank"><i class="fab fa-github"></i></a>
           </div>
         </div>
       </div>
@@ -250,11 +446,16 @@
   <section class="cta">
     <div class="container">
       <div class="cta-inner reveal">
-        <h2>Ready to <span class="accent">Level Up?</span></h2>
-        <p>Explore the full source code on GitHub and contribute to BooyahHub's growth.</p>
-        <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank" class="btn-primary large">
-          <i class="fab fa-github"></i> Lihat di GitHub
-        </a>
+        <h2>Siap Mengembangkan <span class="accent">Ekosistem Esports?</span></h2>
+        <p>Unduh build aplikasi Android kami atau jelajahi arsitektur kodingan lengkapnya di repositori GitHub.</p>
+        <div class="hero-buttons" style="justify-content: center; margin-top: 24px;">
+          <a href="https://github.com/tersiqo/BooyahHub/releases" target="_blank" class="btn-primary large">
+            <i class="fab fa-android"></i> Unduh APK (Android)
+          </a>
+          <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="btn-outline large">
+            <i class="fab fa-github"></i> Repositori GitHub
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -268,26 +469,27 @@
             <span class="logo-icon">&#9651;</span>
             <span class="logo-text">Booyah<span class="accent">Hub</span></span>
           </div>
-          <p>Your ultimate mobile gaming companion.</p>
+          <p>Platform terintegrasi untuk komunitas gamer, scrim harian, dan kompetisi esports mobile.</p>
         </div>
         <div class="footer-links">
-          <h5>Quick Links</h5>
+          <h5>Tautan Cepat</h5>
           <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#programs">Modules</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#team">Team</a></li>
+            <li><a href="#programs">Modul Utama</a></li>
+            <li><a href="#features">Keunggulan</a></li>
+            <li><a href="#tech-stack">Tech Stack</a></li>
+            <li><a href="#how-it-works">Cara Kerja</a></li>
+            <li><a href="#team">Tim Pengembang</a></li>
           </ul>
         </div>
         <div class="footer-github">
           <h5>Open Source</h5>
-          <a href="https://github.com/azariaamanda/Mobile_BooyahHub" target="_blank" class="github-btn">
-            <i class="fab fa-github"></i> View on GitHub
+          <a href="https://github.com/tersiqo/BooyahHub" target="_blank" class="github-btn">
+            <i class="fab fa-github"></i> Repositori GitHub
           </a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2024 BooyahHub. Built with <span class="accent">&#9829;</span> for gamers.</p>
+        <p>&copy; 2026 BooyahHub. Dibuat dengan <span class="accent">&#9829;</span> untuk komunitas gamer &amp; esports.</p>
       </div>
     </div>
   </footer>

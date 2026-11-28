@@ -233,9 +233,14 @@ a { text-decoration: none; color: inherit; }
 }
 .logo-icon {
   color: var(--primary);
-  font-size: 20px;
+  font-size: 21px;
   animation: rotateSlow 6s linear infinite;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  width: 24px;
+  height: 24px;
 }
 
 .nav-links {
